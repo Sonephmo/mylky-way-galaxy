@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000">
+  <link rel="icon" href="data:,">
+  <title>MyLky Way · 전시장 스크린</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .galaxy-loop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <video class="galaxy-loop" src="./galaxy-loop.mp4" aria-hidden="true" preload="auto" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback></video>
+</body>
+</html>
