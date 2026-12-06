@@ -24,9 +24,53 @@
       object-fit: cover;
       pointer-events: none;
     }
+    #galaxy {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orbiting-planet {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: clamp(128px, 25vmin, 320px);
+      aspect-ratio: 1;
+      will-change: transform;
+    }
+    .planet-composition {
+      position: absolute;
+      inset: 0;
+      animation: arrival 1s ease-out both;
+    }
+    .planet-img, .crew, .constellation, .nickname {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: block;
+    }
+    .planet-img { left: 50%; top: 50%; aspect-ratio: 1; object-fit: contain; }
+    .crew { aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 2px 3px #101a32); }
+    .constellation { width: 23%; filter: drop-shadow(0 0 2px #101a32); }
+    .nickname {
+      left: 50%;
+      transform: translate(-50%, -100%);
+      max-width: 110%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff0ca;
+      text-shadow: 0 1px 2px #040a1c, 0 2px 6px #040a1c, 0 0 9px #040a1c;
+      white-space: nowrap;
+      font: 650 clamp(15px, 2.1vmin, 32px)/1.2 system-ui, sans-serif;
+    }
+    @keyframes arrival { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .planet-composition { animation: none; }
+    }
   </style>
 </head>
 <body>
   <video class="galaxy-loop" src="./galaxy-loop.mp4" aria-hidden="true" preload="auto" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback></video>
+  <div id="galaxy" aria-label="관람객이 꾸민 행성"></div>
+  <script type="module" src="./screen.js"></script>
 </body>
 </html>
